@@ -1,0 +1,45 @@
+/ {
+    aliases {
+        userled0 = &green_led_4;
+        userled1 = &orange_led_3;
+        userled2 = &red_led_5;
+        userled3 = &blue_led_6;
+    };
+};
+
+
+
+/ {
+    aliases {
+        uart2 = &usart2;
+    };
+    chosen {
+        zephyr,console = &usart2;
+        zephyr,shell-uart = &usart2;
+        zephyr,uart-mcumgr = &usart2;     // Optional: for MCUboot or remote management
+        zephyr,log-backend-uart = &usart2; // Required for LOG_INF to work
+    };
+};
+&pinctrl {
+    usart2_tx_pa2: usart2_tx_pa2 {
+        pinmux = <0x47>; // PA2, USART2_TX
+        bias-pull-up;
+        drive-push-pull;
+    };
+
+    usart2_rx_pa3: usart2_rx_pa3 {
+        pinmux = <0x67>; // PA3, USART2_RX
+        bias-pull-up;
+    };
+};
+&usart2 {
+    pinctrl-0 = <&usart2_tx_pa2 &usart2_rx_pa3>;
+    pinctrl-names = "default";
+    current-speed = <115200>;
+    status = "okay";
+};
+
+
+
+
+
